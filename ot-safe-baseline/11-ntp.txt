@@ -1,0 +1,7 @@
+! Select supported authenticated NTP algorithms and approved time sources.
+! Legacy MD5 is not preferred; use stronger authentication where supported.
+! ntp authentication-key <KEY_ID> <SUPPORTED_ALGORITHM> <SECRET>
+! ntp authenticate
+! ntp trusted-key <KEY_ID>
+! ntp server <NTP_IP> key <KEY_ID>
+! ntp source <MGMT_INTERFACE>

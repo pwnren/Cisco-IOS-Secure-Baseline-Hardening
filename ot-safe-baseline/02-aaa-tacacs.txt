@@ -1,0 +1,18 @@
+! Stage local account and test console before enabling AAA.
+username localadmin privilege 15 secret <LOCAL_SECRET>
+aaa new-model
+tacacs server TACACS1
+ address ipv4 <TACACS_IP>
+ key <TACACS_SECRET>
+ip tacacs source-interface <MGMT_INTERFACE>
+aaa authentication login default group tacacs+ local
+aaa authorization exec default group tacacs+ local
+aaa accounting exec default start-stop group tacacs+
+aaa accounting commands 15 default start-stop group tacacs+
+! Local fallback applies to server errors/unavailability, not explicit rejection.
+aaa authentication login CONSOLE_AUTH local
+line con 0
+ login authentication CONSOLE_AUTH
+ exec-timeout 15 0
+ logging synchronous
+! Review existing console authorization and accounting separately.

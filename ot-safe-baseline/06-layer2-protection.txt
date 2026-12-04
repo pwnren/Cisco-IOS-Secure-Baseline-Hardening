@@ -1,0 +1,21 @@
+
+interface GigabitEthernet1/0/47
+ spanning-tree guard root
+ exit
+! Loop guard on appropriate root/alternate point-to-point port, not root guard port.
+interface GigabitEthernet1/0/48
+ spanning-tree guard loop
+ exit
+! Separate supported fiber interface; coordinate with peer.
+interface GigabitEthernet1/0/49
+ udld port
+ exit
+! Review existing global UDLD mode before deployment.
+! Do not automatically recover BPDU guard/security violations without approved policy.
+! QoS and errdisable recovery are separate site-specific decisions.
+! Example untrusted boundary interface; not every IDMZ link is untrusted.
+interface GigabitEthernet1/0/46
+ no cdp enable
+ no lldp transmit
+ no lldp receive
+ exit

@@ -1,0 +1,13 @@
+
+no ip http server
+no ip http secure-server
+no ip source-route
+no service pad
+no ip bootp server
+service password-encryption
+service timestamps log datetime msec
+service timestamps debug datetime msec
+!
+cdp run
+lldp run
+! Enable discovery only on approved trusted links; disable both directions elsewhere.

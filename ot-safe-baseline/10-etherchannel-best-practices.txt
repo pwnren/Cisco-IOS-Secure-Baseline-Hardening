@@ -1,0 +1,13 @@
+! Dedicated uplink members; verify peer and existing configuration first.
+interface range GigabitEthernet1/0/1-2
+ switchport mode trunk
+ switchport trunk allowed vlan <APPROVED_VLANS>
+ channel-group 1 mode active
+ exit
+interface Port-channel1
+ description Approved-Uplink
+ switchport mode trunk
+ switchport trunk allowed vlan <APPROVED_VLANS>
+ exit
+! Match speed, MTU, native VLAN, allowed VLANs and LACP settings on both ends.
+! No root guard on root-facing uplink.

@@ -1,0 +1,54 @@
+! HMI and PLC share OT VRF here: use separate VRFs or firewall gateways if firewall inspection is required between them.
+! No route leaking. Firewall transit and routing are site-specific.
+ip routing
+vrf definition BUSINESS
+ address-family ipv4
+ exit-address-family
+ exit
+vlan 10
+ exit
+interface Vlan10
+ vrf forwarding BUSINESS
+ ip address 10.10.10.1 255.255.255.0
+ exit
+vrf definition OPERATIONS
+ address-family ipv4
+ exit-address-family
+ exit
+vlan 20
+ exit
+interface Vlan20
+ vrf forwarding OPERATIONS
+ ip address 10.10.20.1 255.255.255.0
+ exit
+vrf definition IDMZ
+ address-family ipv4
+ exit-address-family
+ exit
+vlan 35
+ exit
+interface Vlan35
+ vrf forwarding IDMZ
+ ip address 10.10.35.1 255.255.255.192
+ exit
+vrf definition OT
+ address-family ipv4
+ exit-address-family
+ exit
+vlan 40
+ exit
+interface Vlan40
+ vrf forwarding OT
+ ip address 10.10.40.1 255.255.255.224
+ exit
+vlan 50
+ exit
+interface Vlan50
+ vrf forwarding OT
+ ip address 10.10.50.1 255.255.255.240
+ exit
+
+! router ospf 10 vrf BUSINESS
+!  passive-interface default
+!  network 10.10.10.0 0.0.0.255 area 0
+!  no passive-interface 

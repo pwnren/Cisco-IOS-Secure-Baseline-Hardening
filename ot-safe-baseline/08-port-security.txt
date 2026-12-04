@@ -1,0 +1,14 @@
+! Dedicated endpoint example; never apply to uplinks, rings or multi-MAC devices blindly.
+interface GigabitEthernet1/0/10
+ switchport mode access
+ switchport access vlan 50
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation restrict
+ exit
+! Validate MAC count and replacement workflow before enabling.
+! Sticky learning is optional; stale entries can block replacement equipment.
+! storm-control broadcast level 5.00 is an example only; measure traffic first.
+! BPDU guard can shut down ports; use only on verified endpoint ports.

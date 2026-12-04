@@ -1,0 +1,16 @@
+! Generate RSA keys only if required; do not replace existing keys blindly.
+ip domain-name secure.local
+! crypto key generate rsa modulus 4096
+ip ssh version 2
+ip ssh time-out 60
+ip ssh authentication-retries 3
+ip access-list standard MGMT-ACCESS
+ permit <MGMT_NETWORK> <WILDCARD>
+ deny any log
+! Verify supported VTY range and management VRF access-class syntax.
+line vty 0 15
+ transport input ssh
+ transport preferred none
+ exec-timeout 15 0
+ login authentication default
+ access-class MGMT-ACCESS in

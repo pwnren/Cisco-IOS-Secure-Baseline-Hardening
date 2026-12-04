@@ -1,0 +1,7 @@
+! Select STP mode only after topology and maintenance approval.
+spanning-tree mode rapid-pvst
+! Root priorities are examples, not simultaneous commands:
+! Primary: spanning-tree vlan 10,20,35,40,50 priority 4096
+! Secondary: spanning-tree vlan 10,20,35,40,50 priority 8192
+! Apply PortFast and BPDU guard only to verified edge ports.
+! REP/MRP require supported hardware, topology and tested recovery times.

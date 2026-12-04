@@ -1,0 +1,24 @@
+! EXEC verification commands 
+show version
+show running-config
+show ip ssh
+show access-lists
+show aaa servers
+show snmp group
+show logging
+show ntp associations
+show spanning-tree summary
+show spanning-tree inconsistentports
+show udld
+show interfaces status err-disabled
+show port-security interface GigabitEthernet1/0/10
+show etherchannel summary
+show interfaces trunk
+show vrf
+show ip route vrf OT
+
+! Before change: secure backup, working console, approved outage and rollback plan.
+! Test management access, monitoring, PLC/HMI communications and redundancy.
+! Verify permitted and denied firewall flows without disruptive production scanning.
+! Roll back using platform-supported configuration replace or approved inverse commands.
+! Do not save until operational acceptance; coordinate rollback with operations.

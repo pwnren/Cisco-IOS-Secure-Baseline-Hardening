@@ -1,0 +1,12 @@
+! Validate NMS support for authentication/privacy algorithms.
+ip access-list standard SNMP-MANAGERS
+ permit <NMS_IP>
+ deny any
+snmp-server group SECURE v3 priv access SNMP-MANAGERS
+snmp-server user snmpadmin SECURE v3 auth sha <AUTH_SECRET> priv aes 256 <PRIV_SECRET>
+! Migrate monitoring before removing all legacy communities.
+no snmp-server community public
+no snmp-server community private
+snmp-server location <SITE>
+snmp-server contact <CONTACT>
+! Prefer supported SHA-2 algorithms where available; configure required traps separately.
