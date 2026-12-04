@@ -24,12 +24,6 @@ Designed primarily for Purdue Levels 1–3, this baseline prioritizes availabili
 - Process-specific storm control and control plane protection.
 - Network segmentation supporting Purdue Model and ISA/IEC 62443 zones and conduits.
 
-## Reference Configuration
-
-[`ios-ot-secure-baseline.cfg`](./ios-ot-secure-baseline.cfg) — Combined industrial Cisco IOS/IOS XE baseline template.
-
-Individual configuration modules are provided for selective implementation based on platform capabilities, network architecture, and operational requirements.
-
 ## Deployment Requirements
 
 - Replace all configuration placeholders securely.
@@ -43,7 +37,3 @@ Individual configuration modules are provided for selective implementation based
 ## Disclaimer
 
 These configurations are engineering references, not production ready configurations or formal compliance certifications. All controls must be evaluated against the operational, security, availability, and safety requirements of the target industrial environment.
-
-## License
-
-MIT License.
